@@ -1,0 +1,39 @@
+Welcome to the cleanarchitecture-unidirectional wiki!
+
+
+In order to compile the code on your computer, you'll need to create a firebase project first: [[https://console.firebase.google.com/]]
+
+Add an Android application, fill in a package name (remember that you'll need to use this as your applicationId in your app/build.gradle) and add your debug keystore's SHA-1 fingerprint.
+
+Enable Firebase Authentication in the console, make sure that Email/password provider is ENABLED. You can also configure Google provider if you want.
+
+Enable Firebase Realtime Database. You can use the following rules:
+#+BEGIN_EXAMPLE
+{
+        "rules": {
+            "users": {
+                "$user": {
+                    ".read": "(auth != null && auth.uid === $user)",
+                            ".write": "(auth != null && auth.uid === $user) || (root.child('users/'+auth.uid).exists() && (root.child('users/'+auth.uid+'/role').val() == 2) || (root.child('users/'+auth.uid+'/role').val() > data.child('role').val()))",
+                            ".validate": "newData.hasChildren(['name', 'email', 'avatar']) && newData.child('name').val().length > 0 && newData.child('email').isString() && newData.child('avatar').isString()",
+                }
+            },
+            "timezones": {
+                "$user": {
+                    ".read": "(auth != null && auth.uid === $user)",
+                            ".write": "(auth != null && auth.uid === $user)",
+                            ".indexOn": [".value", "name", "diff"],
+                    "$timezone": {
+                        ".validate": "newData.hasChildren(['name', 'city', 'diff']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('city').isString() && newData.child('city').val().length > 0 && newData.child('diff').isNumber() && newData.child('diff').val() >= -12 && newData.child('diff').val() <= 12",
+                    }
+                }
+            }
+        }
+    }
+#+END_EXAMPLE
+
+Copy the URL you'll find under the DATA tab, you'll need to paste it to the NetworkModule.java file to provide the actual URL of the server.
+
+Download play-services.json and place it under the "app" folder.
+
+At this point you should be able to build the project.
