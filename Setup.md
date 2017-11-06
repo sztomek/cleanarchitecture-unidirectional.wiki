@@ -1,11 +1,11 @@
-In order to compile the code on your computer, you'll need to create a firebase project first: [[https://console.firebase.google.com/]]
+1. In order to compile the code on your computer, you'll need to create a firebase project first: [[https://console.firebase.google.com/]]
 
-Add an Android application, fill in a package name (remember that you'll need to use this as your applicationId in your app/build.gradle) and add your debug keystore's SHA-1 fingerprint.
+2. Add an Android application, fill in a package name (__remember that you'll need to use this as your applicationId in your app/build.gradle__) and add your debug keystore's SHA-1 fingerprint.
 
-Enable Firebase Authentication in the console, make sure that Email/password provider is ENABLED. You can also configure Google provider if you want.
+3. Enable Firebase Authentication in the console, make sure that __Email/password provider is ENABLED__. You can also configure Google provider if you want.
 
-Enable Firebase Realtime Database. You can use the following rules:
-#+BEGIN_EXAMPLE
+4. Enable Firebase Realtime Database. You can use the following rules:
+```
 {
         "rules": {
             "users": {
@@ -27,10 +27,19 @@ Enable Firebase Realtime Database. You can use the following rules:
             }
         }
     }
-#+END_EXAMPLE
+```
 
-Copy the URL you'll find under the DATA tab, you'll need to paste it to the NetworkModule.java file to provide the actual URL of the server.
+5. Copy the URL you'll find under the DATA tab, you'll need to paste it to the NetworkModule.java file to provide the actual URL of the server.
 
-Download play-services.json and place it under the "app" folder.
+```
+    @Singleton
+    @Named(NAMED_BASEURL)
+    @Provides
+    String provideBaseUrl() {
+        return "https://XXX.firebaseio.com"; // replace with your own database server
+    }
+```
+
+6. Download __play-services.json__ and place it under the "app" folder.
 
 At this point you should be able to build the project.
